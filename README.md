@@ -2,12 +2,20 @@
 
 ![Transcripts app](docs/screenshot.png)
 
-Mac app that lists your saved ChatGPT dictations so you can find and copy any of them.
+Mac menu bar app that lists your last 20 saved ChatGPT dictations so you can read, copy, or retry them in ChatGPT.
 
-The ChatGPT desktop app keeps your recent voice dictations on your Mac, even when one never turns into text. Transcripts shows the last 20, newest first. Copy one with a click, or open ChatGPT to retry a recording that failed.
+The ChatGPT desktop app keeps your recent voice dictations on your Mac, even when a recording never turns into text. Transcripts sits in the menu bar (waveform icon, no Dock icon) and refreshes every 2 seconds, newest first.
 
-- Build and open it: `./build.sh` (installs Transcripts.app in `~/Applications`). Needs the Xcode command line tools.
-- It only reads `~/.codex/dictation-history` on your Mac. Nothing is sent anywhere.
+- Click a row, or open its `...` menu, to expand and read the full text.
+- Click the copy icon to copy a transcript to the clipboard.
+- Failed recordings appear as "Recording saved" with a **Retry** button that opens ChatGPT so you can try again.
+- Press `Cmd+Q` while the popup is open to quit. The app registers itself to start at login.
+
+## Build and run
+
+- Run `./build.sh` to build, install `Transcripts.app` in `~/Applications`, and launch it.
+- Requires macOS 14 or later, the Xcode Command Line Tools, and the ChatGPT desktop app.
+- Only reads `~/.codex/dictation-history/*/metadata.json` on your Mac. Nothing is sent anywhere.
 
 ## License
 
